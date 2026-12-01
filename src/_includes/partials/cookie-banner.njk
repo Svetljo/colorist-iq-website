@@ -1,0 +1,24 @@
+{%- set c = t.common.cookie -%}
+  <!-- COOKIE CONSENT -->
+  <section id="cookie-banner" class="cookie-banner rounded-2xl p-5 sm:p-6" role="dialog" aria-labelledby="cookie-title"
+    aria-describedby="cookie-description" aria-modal="false" hidden>
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div class="max-w-xl">
+        <h2 id="cookie-title" class="text-lg font-bold text-brown">{{ c.title }}</h2>
+        <p id="cookie-description" class="text-sm text-brown/65 leading-relaxed mt-2">
+          {{ c.text }}
+          <a href="{{ '' if pageKey == 'privacy' else ('/privacy' | localeUrl(lang)) }}#biskvitki" class="underline underline-offset-2 hover:text-orange">{{ c.learnMore }}</a>
+        </p>
+      </div>
+      <div class="flex shrink-0 flex-col-reverse sm:flex-col gap-2 sm:min-w-32">
+        <button id="cookie-reject" type="button"
+          class="border border-brown/20 text-brown font-semibold text-sm px-4 py-2.5 rounded-full hover:border-orange hover:text-orange transition-colors">
+          {{ c.reject }}
+        </button>
+        <button id="cookie-accept" type="button"
+          class="btn-primary text-white font-semibold text-sm px-4 py-2.5 rounded-full">
+          {{ c.accept }}
+        </button>
+      </div>
+    </div>
+  </section>

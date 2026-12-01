@@ -1,0 +1,44 @@
+{#- On the landing page section links are in-page anchors; elsewhere they point to the localized home page. -#}
+{%- set home = basePath | localeUrl(lang) if pageKey == "home" else "/" | localeUrl(lang) -%}
+{%- set anchorBase = "" if pageKey == "home" else home -%}
+  <!-- NAV -->
+  <nav id="navbar" class="fixed top-0 inset-x-0 z-50 bg-cream/90 backdrop-blur-md py-4">
+    <div class="max-w-6xl mx-auto px-5 flex items-center justify-between">
+      <a href="{{ '#' if pageKey == 'home' else home }}"><img src="/assets/logo.png" alt="{{ site.name if pageKey == 'home' else t.common.nav.logoAltHome }}" class="h-10 md:h-11"></a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-brown/70">
+        <a href="{{ anchorBase }}#features" class="hover:text-orange transition-colors">{{ t.common.nav.features }}</a>
+        <a href="{{ anchorBase }}#about" class="hover:text-orange transition-colors">{{ t.common.nav.about }}</a>
+        <a href="{{ anchorBase }}#pricing" class="hover:text-orange transition-colors">{{ t.common.nav.pricing }}</a>
+        <a href="{{ anchorBase }}#faq" class="hover:text-orange transition-colors">{{ t.common.nav.faq }}</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        {% set switcherClass = "hidden md:inline-flex" %}{% include "partials/lang-switcher.njk" %}
+        <a href="{{ anchorBase }}#newsletter"
+          class="hidden sm:inline-flex btn-primary text-white text-sm font-semibold px-5 py-2.5 rounded-full">{{ t.common.nav.cta }}</a>
+        <button id="hamburger" class="md:hidden p-2 text-brown" aria-label="{{ t.common.nav.menu }}" aria-expanded="false"
+          aria-controls="mobile-menu">
+          <svg id="ico-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="ico-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="md:hidden bg-cream border-t border-brown/10">
+      <div class="max-w-6xl mx-auto px-5 py-5 flex flex-col gap-4 text-sm font-medium">
+        <a href="{{ anchorBase }}#features" class="hover:text-orange transition-colors py-1">{{ t.common.nav.features }}</a>
+        <a href="{{ anchorBase }}#about" class="hover:text-orange transition-colors py-1">{{ t.common.nav.about }}</a>
+        <a href="{{ anchorBase }}#pricing" class="hover:text-orange transition-colors py-1">{{ t.common.nav.pricing }}</a>
+        <a href="{{ anchorBase }}#faq" class="hover:text-orange transition-colors py-1">{{ t.common.nav.faq }}</a>
+        {% set switcherClass = "inline-flex self-start" %}{% include "partials/lang-switcher.njk" %}
+        <a href="{{ anchorBase }}#newsletter"
+          class="btn-primary text-white font-semibold px-5 py-3 rounded-full text-center mt-1">{{ t.common.nav.cta }}</a>
+      </div>
+    </div>
+  </nav>

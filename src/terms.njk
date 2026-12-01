@@ -1,0 +1,11 @@
+---
+layout: layouts/base.njk
+pageKey: terms
+basePath: /terms
+pagination:
+  data: site.locales
+  size: 1
+  alias: lang
+permalink: "{{ '/terms' | localeUrl(lang) }}.html"
+---
+{% include "legal/" + lang + "/terms.njk" %}

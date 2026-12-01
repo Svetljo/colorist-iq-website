@@ -1,0 +1,13 @@
+{#- BG / EN toggle linking to the same page in the other language. Expects: t, lang, basePath, switcherClass. -#}
+<div role="group" aria-label="{{ t.common.langSwitcherLabel }}"
+  class="{{ switcherClass }} items-center rounded-full border border-brown/15 bg-white/60 p-0.5 text-xs font-semibold">
+{%- for l in site.locales %}
+  {%- if l == lang %}
+  <a href="{{ basePath | localeUrl(l) }}" hreflang="{{ l }}" lang="{{ l }}" aria-current="true" title="{{ i18n[l].langName }}"
+    class="px-2.5 py-1 rounded-full bg-brown text-white">{{ l | upper }}</a>
+  {%- else %}
+  <a href="{{ basePath | localeUrl(l) }}" hreflang="{{ l }}" lang="{{ l }}" title="{{ i18n[l].langName }}"
+    class="px-2.5 py-1 rounded-full text-brown/60 hover:text-orange transition-colors">{{ l | upper }}</a>
+  {%- endif %}
+{%- endfor %}
+</div>

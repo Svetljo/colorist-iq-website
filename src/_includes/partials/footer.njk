@@ -1,0 +1,74 @@
+{%- set home = "/" | localeUrl(lang) -%}
+{%- set anchorBase = "" if pageKey == "home" else home -%}
+{%- set termsUrl = "/terms" | localeUrl(lang) -%}
+{%- set privacyUrl = "/privacy" | localeUrl(lang) -%}
+{%- set f = t.common.footer -%}
+  <!-- FOOTER -->
+  <footer class="bg-[#2B140B] border-t border-white/10 py-12">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div class="lg:col-span-2">
+          <p class="text-3xl text-white font-bold mb-1">ColoristIQ</p>
+          <p class="text-white/45 text-sm leading-relaxed max-w-xs">{{ f.tagline }}</p>
+          <div class="flex gap-3 mt-6">
+            <a href="https://www.youtube.com/@HairAlchemybyBatalska" target="_blank" rel="noopener" aria-label="YouTube"
+              class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center text-white/50 hover:bg-orange hover:text-white transition-all duration-300">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M23 7s-.3-1.9-1.1-2.7c-1.1-1.1-2.3-1.1-2.8-1.2C16.2 3 12 3 12 3s-4.2 0-7.1.1c-.6.1-1.8.1-2.8 1.2C1.3 5.1 1 7 1 7S.7 9.1.7 11.2v2c0 2.1.3 4.2.3 4.2s.3 1.9 1.1 2.7c1.1 1.1 2.5 1.1 3.1 1.2C7.2 21.4 12 21.4 12 21.4s4.2 0 7.1-.2c.6-.1 1.8-.1 2.8-1.2.8-.8 1.1-2.7 1.1-2.7s.3-2.1.3-4.2v-2C23.3 9.1 23 7 23 7zM9.7 15.5V8.4l7.6 3.6-7.6 3.5z" />
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/batalska_hair" target="_blank" rel="noopener" aria-label="Instagram"
+              class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center text-white/50 hover:bg-orange hover:text-white transition-all duration-300">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke-width="2" />
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" stroke-width="2" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </a>
+            <a href="https://www.tiktok.com/@pincodecolorist7" target="_blank" rel="noopener" aria-label="TikTok"
+              class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center text-white/50 hover:bg-orange hover:text-white transition-all duration-300">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 106.34 6.34V8.69a8.18 8.18 0 004.78 1.52V6.75a4.85 4.85 0 01-1-.06z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-white text-xs font-bold uppercase tracking-wider mb-5">{{ f.product }}</h4>
+          <ul class="space-y-3">
+            <li><a href="{{ anchorBase }}#features" class="text-white/45 text-sm hover:text-orange transition-colors">{{ f.features }}</a></li>
+            <li><a href="{{ anchorBase }}#pricing" class="text-white/45 text-sm hover:text-orange transition-colors">{{ f.pricing }}</a></li>
+            <li><a href="{{ anchorBase }}#faq" class="text-white/45 text-sm hover:text-orange transition-colors">{{ f.faq }}</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white text-xs font-bold uppercase tracking-wider mb-5">{{ f.company }}</h4>
+          <ul class="space-y-3">
+            <li><a href="{{ anchorBase }}#about" class="text-white/45 text-sm hover:text-orange transition-colors">{{ f.about }}</a></li>
+            {%- if pageKey == "terms" %}
+            <li><a href="{{ termsUrl }}" aria-current="page" class="text-orange text-sm">{{ f.terms }}</a></li>
+            {%- else %}
+            <li><a href="{{ termsUrl }}" class="text-white/45 text-sm hover:text-orange transition-colors">{{ f.terms }}</a></li>
+            {%- endif %}
+            {%- if pageKey == "privacy" %}
+            <li><a href="{{ privacyUrl }}" aria-current="page" class="text-orange text-sm">{{ f.privacy }}</a></li>
+            {%- else %}
+            <li><a href="{{ privacyUrl }}" class="text-white/45 text-sm hover:text-orange transition-colors">{{ f.privacy }}</a></li>
+            {%- endif %}
+            <li><button type="button" id="footer-cookie-settings"
+                class="text-white/45 text-sm hover:text-orange transition-colors">{{ f.cookieSettings }}</button></li>
+            <li><a href="{{ termsUrl }}#kontakti" class="text-white/45 text-sm hover:text-orange transition-colors">{{ f.contacts }}</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-3">
+        <p class="text-white/25 text-xs">{{ f.copyright }}</p>
+        <p class="text-white/25 text-xs">{{ f.madeWith }}</p>
+      </div>
+    </div>
+  </footer>

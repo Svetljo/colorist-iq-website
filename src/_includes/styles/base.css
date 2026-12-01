@@ -1,0 +1,80 @@
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #FDFAF5;
+    color: #4A2010;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: 'Playfair Display', serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #E8622A, #C8461A);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 4px 18px rgba(232, 98, 42, .35);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(232, 98, 42, .5);
+  }
+
+  #navbar {
+    transition: background 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+  }
+
+  #navbar.scrolled {
+    background: rgba(253, 250, 245, .97) !important;
+    box-shadow: 0 2px 24px rgba(74, 32, 16, .08);
+  }
+
+  #mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  #mobile-menu.open {
+    max-height: 360px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #FDFAF5;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #C4885A;
+    border-radius: 3px;
+  }
+
+  .cookie-banner {
+    position: fixed;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 50;
+    max-width: 760px;
+    margin: 0 auto;
+    background: #fff;
+    color: #4A2010;
+    border: 1px solid rgba(74, 32, 16, .12);
+    box-shadow: 0 12px 40px rgba(43, 20, 11, .2);
+  }
+
+  @media (max-width: 640px) {
+    .cookie-banner {
+      left: .75rem;
+      right: .75rem;
+      bottom: .75rem;
+    }
+  }

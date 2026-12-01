@@ -1,6 +1,5 @@
 {
-  "rewrites": [
-    { "source": "/terms", "destination": "/terms.html" },
-    { "source": "/privacy", "destination": "/privacy.html" }
-  ]
+  "buildCommand": "npm run build",
+  "outputDirectory": "_site",
+  "cleanUrls": true
 }

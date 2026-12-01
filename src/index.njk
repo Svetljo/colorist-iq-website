@@ -1,0 +1,456 @@
+---
+layout: layouts/base.njk
+pageKey: home
+basePath: /
+pagination:
+  data: site.locales
+  size: 1
+  alias: lang
+permalink: "{{ '/' | localeUrl(lang) }}"
+---
+{%- set t = i18n[lang] -%}
+{%- set h = t.home -%}
+{%- set checkPath = "M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" -%}
+{%- set featureIcons = [
+  "M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z",
+  "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z",
+  "M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z",
+  "M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z",
+  "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
+  "M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"
+] -%}
+{%- set featureDelays = ["", " d1", " d2", " d1", " d2", " d3"] -%}
+  <!-- HERO -->
+  <section class="min-h-screen flex items-center pt-24 pb-16 bg-gradient-to-br from-cream via-cream to-cream-dark">
+    <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12 lg:gap-20 items-center w-full">
+
+      <div class="fade-up">
+        <div
+          class="inline-flex items-center bg-brown/5 text-brown/75 text-[11px] font-semibold px-3.5 py-1.5 rounded-full mb-3 uppercase tracking-widest border border-brown/10">
+          {{ h.hero.comingSoon }}
+        </div>
+        <div
+          class="inline-flex items-center gap-2 bg-orange/10 text-orange text-xs font-semibold px-4 py-2 rounded-full mb-7 uppercase tracking-wider">
+          <span class="w-1.5 h-1.5 rounded-full bg-orange animate-pulse"></span>
+          {{ h.hero.badge }}
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl xl:text-[3.2rem] font-bold text-brown mb-6">
+          {{ h.hero.title }}<br>
+        </h1>
+        <h2 class="grad-text not-italic text-xl mb-10 font-bold">{{ h.hero.subtitle }}</h2>
+
+        <p class="text-brown/65 text-lg leading-relaxed mb-9 max-w-lg">
+          {{ h.hero.text }}
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#features" class="btn-primary text-white font-semibold px-8 py-4 rounded-full text-base text-center">
+            {{ h.hero.cta }}
+          </a>
+        </div>
+      </div>
+
+      <div class="fade-up d2 relative">
+        <div class="absolute inset-0 bg-gradient-to-br from-orange/15 to-brown/10 rounded-3xl -rotate-2 scale-95 -z-10">
+        </div>
+        <div class="img-zoom rounded-3xl overflow-hidden shadow-2xl">
+          <img src="/assets/1.JPG" alt="{{ h.hero.imageAlt }}" class="w-full h-auto object-cover">
+        </div>
+        <div class="absolute -bottom-5 -left-5 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3">
+          <div class="w-10 h-10 bg-orange/10 rounded-xl flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] text-brown/45 leading-none mb-0.5">{{ h.hero.statLabel }}</p>
+            <p class="text-sm font-bold text-brown">{{ h.hero.statValue }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="text-center mb-16 fade-up">
+        <p class="text-orange text-xs font-semibold uppercase tracking-widest mb-3">{{ h.features.eyebrow }}</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-brown mb-4">
+          {{ h.features.titleHtml | safe }}
+        </h2>
+        <h3 class="text-xl">{{ h.features.subtitle }}</h3>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+{% for item in h.features.items %}
+        <div class="card-hover bg-cream rounded-2xl p-8 fade-up{{ featureDelays[loop.index0] }}">
+          <div class="w-12 h-12 bg-orange/10 rounded-2xl flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="{{ featureIcons[loop.index0] }}" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-brown mb-3">{{ item.title }}</h3>
+          <p class="text-brown/60 leading-relaxed text-sm">{{ item.text }}</p>
+        </div>
+{% endfor %}
+      </div>
+
+      <div class="text-center mt-12 fade-up">
+        <a href="#newsletter" class="btn-primary text-white font-semibold px-8 py-4 rounded-full text-base inline-flex">
+          {{ h.features.cta }}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-24 bg-cream-dark/40">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="text-center mb-16 fade-up">
+        <p class="text-orange text-xs font-semibold uppercase tracking-widest mb-3">{{ h.about.eyebrow }}</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-brown">{{ h.about.titleHtml | safe }}</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-16 items-start mb-20">
+        <div class="fade-up relative">
+          <div class="img-zoom rounded-3xl overflow-hidden shadow-2xl aspect-[4/5]">
+            <img src="/assets/2.JPG" alt="{{ h.about.imageAlt }}" class="w-full h-full object-cover object-top">
+          </div>
+          <div class="absolute -bottom-6 -right-4 bg-white rounded-2xl shadow-xl p-5">
+            <p class="text-[11px] text-brown/45 mb-1">{{ h.about.statLabel }}</p>
+            <p class="text-2xl font-bold grad-text leading-none">{{ h.about.statValue }}</p>
+            <p class="text-[11px] text-brown/45 mt-1">{{ h.about.statCaption }}</p>
+          </div>
+        </div>
+
+        <div class="fade-up d2">
+          <blockquote
+            class="font-display text-2xl sm:text-3xl italic text-brown leading-snug mb-8 pl-6 border-l-4 border-orange">
+            {{ h.about.quote }}
+          </blockquote>
+{% for p in h.about.paragraphs %}
+          <p class="text-brown/65 text-base leading-relaxed mb-5">
+            {{ p }}
+          </p>
+{% endfor %}
+          <div class="flex flex-col gap-3 mb-5">
+{% for award in h.about.awards %}
+            <div class="flex items-center gap-2.5 text-sm text-brown/70">
+              <svg class="w-4 h-4 text-orange shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clip-rule="evenodd" />
+              </svg>
+              {{ award }}
+            </div>
+{% endfor %}
+          </div>
+{% for p in h.about.closingParagraphs %}
+          <p class="text-brown/65 text-base leading-relaxed{{ ' mb-5' if not loop.last }}">
+            {{ p }}
+          </p>
+{% endfor %}
+        </div>
+      </div>
+
+      <!-- Gallery -->
+      <div class="fade-up">
+        <p class="text-center text-brown/40 text-xs font-semibold uppercase tracking-widest mb-8">{{ h.about.gallery }}</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div class="img-zoom rounded-2xl overflow-hidden aspect-[3/4] shadow-md"><img
+              src="/assets/3-models/IMG_1236.JPG" class="w-full h-full object-cover object-top" alt=""></div>
+          <div class="img-zoom rounded-2xl overflow-hidden aspect-[3/4] shadow-md"><img
+              src="/assets/3-models/IMG_1238.JPG" class="w-full h-full object-cover object-top" alt=""></div>
+          <div class="img-zoom rounded-2xl overflow-hidden aspect-[3/4] shadow-md"><img
+              src="/assets/3-models/IMG_1244.JPG" class="w-full h-full object-cover object-top" alt=""></div>
+          <div class="img-zoom rounded-2xl overflow-hidden aspect-[3/4] shadow-md hidden lg:block"><img
+              src="/assets/3-models/IMG_1246.JPG" class="w-full h-full object-cover object-top" alt=""></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP DEMO -->
+  <section class="py-24 bg-brown overflow-hidden">
+    <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-16 items-center">
+      <div class="fade-up order-2 lg:order-1">
+        <div class="img-zoom rounded-3xl overflow-hidden shadow-2xl">
+          <img src="/assets/4.JPG" alt="{{ h.demo.imageAlt }}" class="w-full h-auto">
+        </div>
+      </div>
+      <div class="fade-up d2 order-1 lg:order-2">
+        <p class="text-orange text-xs font-semibold uppercase tracking-widest mb-4">{{ h.demo.eyebrow }}</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6 leading-snug">{{ h.demo.titleHtml | safe }}</h2>
+{% for p in h.demo.paragraphs %}
+        <p class="text-white/60 text-base leading-relaxed {{ 'mb-10' if loop.last else 'mb-5' }}">
+          {{ p }}
+        </p>
+{% endfor %}
+        <div class="grid grid-cols-2 gap-4">
+{% for stat in h.demo.stats %}
+          <div class="bg-white/8 rounded-2xl p-5 border border-white/10">
+            <p class="text-3xl font-bold text-orange mb-1">{{ stat.value }}</p>
+            <p class="text-white/50 text-sm">{{ stat.label }}</p>
+          </div>
+{% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+{%- set pr = h.pricing %}
+  <section id="pricing" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="text-center mb-16 fade-up">
+        <p class="text-orange text-xs font-semibold uppercase tracking-widest mb-3">{{ pr.eyebrow }}</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-brown mb-4">{{ pr.title }}</h2>
+        <p class="text-brown/55 text-base max-w-md mx-auto">{{ pr.subtitle }}</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+
+        <!-- START -->
+        <div class="card-hover bg-cream rounded-3xl p-8 border border-brown/10 fade-up flex flex-col">
+          <p class="text-brown/45 text-xs font-bold uppercase tracking-widest mb-5">{{ pr.start.name }}</p>
+          <div class="flex items-baseline gap-2 mb-3">
+            <span class="text-5xl font-bold text-brown">{{ pr.start.price | safe }}</span>
+            <span class="text-brown/35 text-sm font-medium">{{ pr.start.period }}</span>
+          </div>
+          <p class="text-brown/50 text-sm leading-relaxed mb-8">{{ pr.start.description }}</p>
+          <ul role="list" class="space-y-3 mb-8 flex-1">
+{% for feature in pr.start.features %}
+            <li class="flex items-start gap-3 text-sm text-brown/65">
+              <svg aria-hidden="true" class="w-4 h-4 text-orange shrink-0 mt-0.5" fill="currentColor"
+                viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="{{ checkPath }}" clip-rule="evenodd" />
+              </svg>
+              {{ feature }}
+            </li>
+{% endfor %}
+          </ul>
+          <a href="#newsletter"
+            class="block text-center border-2 border-brown/20 text-brown font-semibold py-3 px-6 rounded-full hover:border-orange hover:text-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 focus-visible:ring-offset-cream transition-all duration-300 text-sm mt-auto">
+            {{ pr.cta }}
+          </a>
+          <div class="mt-5 bg-brown/5 border border-brown/10 rounded-2xl p-4">
+            <p class="text-brown/65 text-sm font-semibold">{{ pr.start.noteTitle }}</p>
+            <p class="text-brown/45 text-xs leading-relaxed mt-1.5">{{ pr.start.noteText }}</p>
+          </div>
+        </div>
+
+        <!-- PRO -->
+        <div class="card-hover bg-brown rounded-3xl p-8 fade-up d1 relative flex flex-col">
+          <div
+            class="absolute -top-4 left-1/2 -translate-x-1/2 bg-orange text-white text-[11px] font-bold px-5 py-1.5 rounded-full uppercase tracking-wide whitespace-nowrap">
+            {{ pr.pro.badge }}
+          </div>
+          <p class="text-white/40 text-xs font-bold uppercase tracking-widest mb-5">{{ pr.pro.name }}</p>
+          <div class="flex items-baseline flex-wrap gap-x-2 gap-y-1 mb-1">
+            <span class="text-5xl font-bold text-white">{{ pr.pro.price | safe }}</span>
+            <span class="text-white/40 text-sm font-medium">{{ pr.pro.period }}</span>
+            <span class="sr-only">{{ pr.pro.srOldPrice }}</span>
+            <span aria-hidden="true" class="text-white/35 text-sm line-through">{{ pr.pro.oldPrice | safe }}</span>
+            <span class="bg-orange/20 text-orange text-[11px] font-bold px-2 py-0.5 rounded-full">{{ pr.pro.discount }}</span>
+          </div>
+          <p class="text-orange text-xs font-semibold mb-4">{{ pr.pro.billing }}</p>
+          <p class="text-white/55 text-sm leading-relaxed mb-8">{{ pr.pro.description }}</p>
+          <ul role="list" class="space-y-3 mb-8 flex-1">
+{% for feature in pr.pro.features %}
+            <li class="flex items-start gap-3 text-sm text-white/75">
+              <svg aria-hidden="true" class="w-4 h-4 text-orange shrink-0 mt-0.5" fill="currentColor"
+                viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="{{ checkPath }}" clip-rule="evenodd" />
+              </svg>
+              {{ feature }}
+            </li>
+{% endfor %}
+          </ul>
+          <a href="#newsletter"
+            class="block text-center btn-primary text-white font-semibold py-3 px-6 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brown text-sm mt-auto">
+            {{ pr.cta }}
+          </a>
+          <div class="mt-5 bg-white/5 border border-white/10 rounded-2xl p-4">
+            <div class="flex items-baseline justify-between gap-3 text-sm">
+              <span class="text-white/45">{{ pr.pro.monthlyLabel }}</span>
+              <span class="text-white/80 font-semibold whitespace-nowrap">{{ pr.pro.monthlyPrice }}</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-3 text-sm mt-2 pt-2 border-t border-white/10">
+              <span class="text-white/45">{{ pr.pro.yearlyLabel }}</span>
+              <span class="text-white/80 font-semibold whitespace-nowrap">{{ pr.pro.yearlyPrice }}</span>
+            </div>
+            <p class="text-white/35 text-xs text-right mt-1">{{ pr.pro.yearlyTotal }}</p>
+            <p class="text-orange text-xs font-semibold mt-3">{{ pr.pro.saving }}</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-24 bg-cream">
+    <div class="max-w-3xl mx-auto px-5">
+      <div class="text-center mb-14 fade-up">
+        <p class="text-orange text-xs font-semibold uppercase tracking-widest mb-3">{{ h.faq.eyebrow }}</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-brown">{{ h.faq.title }}</h2>
+      </div>
+
+      <div class="space-y-3 fade-up">
+{% for item in h.faq.items %}
+        <div class="faq-item bg-white rounded-2xl border border-brown/5 overflow-hidden">
+          <button type="button" class="faq-btn w-full flex items-center justify-between p-6 text-left gap-4"
+            aria-expanded="false" aria-controls="faq-answer-{{ loop.index }}">
+            <span class="text-brown font-semibold text-sm leading-snug">{{ item.q }}</span>
+            <svg class="faq-icon w-5 h-5 text-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+          </button>
+          <div class="faq-answer" id="faq-answer-{{ loop.index }}">
+            <p class="px-6 pb-6 text-brown/60 text-sm leading-relaxed">{{ item.a | safe }}</p>
+          </div>
+        </div>
+{% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="py-20 bg-gradient-to-br from-orange to-orange-light">
+    <div class="max-w-3xl mx-auto px-5 text-center fade-up">
+      <h2 class="text-3xl sm:text-5xl font-bold text-white mb-8 leading-tight">{{ h.ctaBanner.title }}</h2>
+
+      <ul class="text-left max-w-xl mx-auto mb-10 space-y-3">
+{% for item in h.ctaBanner.items %}
+        <li class="flex items-start gap-3 text-white text-base sm:text-lg">
+          <svg class="w-6 h-6 flex-shrink-0 mt-0.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>{{ item }}</span>
+        </li>
+{% endfor %}
+      </ul>
+      <p class="text-white text-lg sm:text-xl font-semibold mb-10 max-w-lg mx-auto">{{ h.ctaBanner.textHtml | safe }}</p>
+
+      <a href="#newsletter"
+        class="inline-flex bg-white text-orange font-bold px-10 py-4 rounded-full text-base hover:bg-cream transition-all duration-300 shadow-xl hover:-translate-y-1 transform">
+        {{ h.ctaBanner.button }}
+      </a>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+{%- set nl = h.newsletter %}
+  <section id="newsletter" class="py-24 bg-brown">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+        <!-- Left: copy -->
+        <div class="fade-up">
+          <p class="text-orange text-xs font-semibold uppercase tracking-widest mb-3">{{ nl.eyebrow }}</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mb-5 leading-snug">
+            {{ nl.titleHtml | safe }}
+          </h2>
+          <p class="text-white/60 text-lg leading-relaxed mb-8 max-w-lg">
+            {{ nl.text }}
+          </p>
+
+          <ul class="space-y-3 max-w-md">
+{% for bullet in nl.bullets %}
+            <li class="flex items-start gap-3 text-white/70 text-sm">
+              <svg class="w-5 h-5 text-orange shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7" />
+              </svg>
+              {{ bullet }}
+            </li>
+{% endfor %}
+          </ul>
+        </div>
+
+        <!-- Right: form card -->
+        <div class="fade-up d2">
+          <div class="bg-cream rounded-3xl shadow-2xl p-8 sm:p-10">
+
+            <!-- Form -->
+            <!-- Set data-loops-endpoint to the endpoint from Loops → Forms → Settings. -->
+            <form id="newsletter-form"
+              data-loops-endpoint="https://app.loops.so/api/newsletter-form/cmv104f6601r20j2y7ip2m6jd"
+              data-mailing-list-id="cmv104f6601r20j2y7ip2m6jd"
+              data-msg-unconfigured="{{ nl.errorUnconfigured }}"
+              data-msg-failed="{{ nl.errorFailed }}" novalidate class="space-y-5">
+              <div>
+                <label for="nl-name" class="block text-sm font-semibold text-brown mb-2">{{ nl.nameLabel }}
+                  <span class="text-orange">*</span></label>
+                <input type="text" id="nl-name" name="name" required autocomplete="name" placeholder="{{ nl.namePlaceholder }}"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-brown/15 text-brown placeholder-brown/35 focus:outline-none focus:border-orange focus:ring-2 focus:ring-orange/25 transition-all">
+                <p data-error-for="nl-name" class="hidden text-xs text-orange mt-1.5">{{ nl.nameError }}</p>
+              </div>
+
+              <div>
+                <label for="nl-email" class="block text-sm font-semibold text-brown mb-2">{{ nl.emailLabel }}
+                  <span class="text-orange">*</span></label>
+                <input type="email" id="nl-email" name="email" required autocomplete="email"
+                  placeholder="name@example.com"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-brown/15 text-brown placeholder-brown/35 focus:outline-none focus:border-orange focus:ring-2 focus:ring-orange/25 transition-all">
+                <p data-error-for="nl-email" class="hidden text-xs text-orange mt-1.5">{{ nl.emailError }}</p>
+              </div>
+
+              <div>
+                <span class="block text-sm font-semibold text-brown mb-2">{{ nl.segmentLabel }}
+                  <span class="text-brown/40 font-normal">{{ nl.optional }}</span></span>
+                <div class="grid grid-cols-2 gap-3">
+{% for segment in [{ value: "practising", label: nl.segmentPractising }, { value: "learning", label: nl.segmentLearning }] %}
+                  <label class="nl-pill cursor-pointer">
+                    <input type="checkbox" name="segment" value="{{ segment.value }}" class="sr-only peer">
+                    <span
+                      class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl border-2 border-brown/15 bg-white text-brown/70 text-sm font-semibold text-center transition-all peer-checked:border-orange peer-checked:bg-orange/10 peer-checked:text-orange hover:border-orange/50">
+                      <svg class="nl-pill-check w-4 h-4 opacity-0 transition-opacity" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                      </svg>
+                      {{ segment.label }}
+                    </span>
+                  </label>
+{% endfor %}
+                </div>
+              </div>
+
+              <button type="submit" id="newsletter-submit"
+                class="btn-primary w-full text-white font-semibold px-6 py-4 rounded-full text-base uppercase tracking-wide mt-2">
+                <span data-submit-label>{{ nl.submit }}</span>
+                <span data-submit-loading class="hidden">{{ nl.submitting }}</span>
+              </button>
+
+              <p id="newsletter-error" role="alert" class="hidden text-orange text-sm text-center leading-relaxed">
+                {{ nl.errorFailed }}
+              </p>
+
+              <p class="text-brown/40 text-xs text-center leading-relaxed">
+                {{ nl.consentBefore }}
+                <a href="{{ '/privacy' | localeUrl(lang) }}" class="underline underline-offset-2 hover:text-orange">{{ nl.consentLink }}</a>.
+              </p>
+            </form>
+
+            <!-- Success state (hidden by default) -->
+            <div id="newsletter-success" class="hidden text-center py-6">
+              <div class="w-16 h-16 bg-orange/10 rounded-full flex items-center justify-center mx-auto mb-5">
+                <svg class="w-8 h-8 text-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <h3 class="text-2xl font-bold text-brown mb-2">{{ nl.successTitle }}</h3>
+              <p class="text-brown/60 text-base leading-relaxed max-w-sm mx-auto">
+                {{ nl.successText }}
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
