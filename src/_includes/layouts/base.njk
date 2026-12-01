@@ -1,0 +1,84 @@
+{#- Shared page shell. Expects: lang (from pagination), pageKey ("home" | "privacy" | "terms"), basePath ("/", "/privacy", ...). -#}
+{%- set t = i18n[lang] -%}
+{%- set meta = t.home if pageKey == "home" else t[pageKey] -%}
+<!DOCTYPE html>
+<html lang="{{ t.htmlLang }}">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ meta.title }}</title>
+  <meta name="description" content="{{ meta.description }}">
+  <link rel="canonical" href="{{ site.url }}{{ basePath | localeUrl(lang) }}">
+{%- for l in site.locales %}
+  <link rel="alternate" hreflang="{{ l }}" href="{{ site.url }}{{ basePath | localeUrl(l) }}">
+{%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ basePath | localeUrl(site.defaultLocale) }}">
+  <meta property="og:title" content="{{ meta.title }}">
+  <meta property="og:description" content="{{ meta.description }}">
+  <meta property="og:url" content="{{ site.url }}{{ basePath | localeUrl(lang) }}">
+  <meta property="og:locale" content="{{ t.ogLocale }}">
+{%- for l in site.locales %}{% if l != lang %}
+  <meta property="og:locale:alternate" content="{{ i18n[l].ogLocale }}">
+{%- endif %}{% endfor %}
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDFAF5',
+            'cream-dark': '#F0E6D3',
+            brown: '#4A2010',
+            'brown-mid': '#8B4513',
+            'brown-light': '#C4885A',
+            orange: '#E8622A',
+            'orange-light': '#F4933D',
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            body: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+{% include "styles/base.css" %}
+{% if pageKey == "home" %}{% include "styles/home.css" %}{% else %}{% include "styles/legal.css" %}{% endif %}
+  </style>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+</head>
+
+<body class="overflow-x-hidden">
+{% if pageKey != "home" %}
+  <a href="#content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] bg-white text-brown px-4 py-2 rounded-full shadow">{{ t.common.skipToContent }}</a>
+{% endif %}
+{% include "partials/nav.njk" %}
+
+{{ content | safe }}
+
+{% include "partials/footer.njk" %}
+
+{% include "partials/cookie-banner.njk" %}
+
+  <script src="/assets/site.js"></script>
+{%- if pageKey == "home" %}
+  <script src="/assets/home.js"></script>
+{%- else %}
+  <script src="/assets/legal.js"></script>
+{%- endif %}
+</body>
+
+</html>

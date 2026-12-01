@@ -1,0 +1,207 @@
+  /* ---------- Legal content ---------- */
+  .legal section {
+    scroll-margin-top: 7rem;
+  }
+
+  .legal section+section {
+    margin-top: 3.5rem;
+    padding-top: 3.5rem;
+    border-top: 1px solid rgba(74, 32, 16, .08);
+  }
+
+  .legal h2 {
+    font-size: 1.6rem;
+    line-height: 1.25;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    display: flex;
+    gap: .75rem;
+    align-items: baseline;
+  }
+
+  .legal h2 .num {
+    font-family: 'Inter', sans-serif;
+    font-size: .8rem;
+    font-weight: 600;
+    color: #E8622A;
+    letter-spacing: .05em;
+    flex-shrink: 0;
+  }
+
+  .legal h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 1.75rem 0 .75rem;
+  }
+
+  .legal p,
+  .legal li {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: rgba(74, 32, 16, .78);
+  }
+
+  .legal p+p {
+    margin-top: 1rem;
+  }
+
+  .legal ol.clauses {
+    counter-reset: clause;
+    margin-top: 1rem;
+  }
+
+  .legal ol.clauses>li {
+    counter-increment: clause;
+    position: relative;
+    padding-left: 3rem;
+  }
+
+  .legal ol.clauses>li+li {
+    margin-top: .85rem;
+  }
+
+  .legal ol.clauses>li::before {
+    content: attr(data-section) "." counter(clause);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: .85rem;
+    font-weight: 600;
+    color: rgba(74, 32, 16, .45);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.75rem;
+  }
+
+  .legal ul.bullets {
+    margin-top: .6rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  .legal ul.bullets li::marker {
+    color: #E8622A;
+  }
+
+  .legal ul.bullets li+li {
+    margin-top: .35rem;
+  }
+
+  .legal a {
+    color: #C8461A;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .legal a:hover {
+    color: #E8622A;
+  }
+
+  .legal strong {
+    color: #4A2010;
+    font-weight: 600;
+  }
+
+  .summary {
+    background: #F0E6D3;
+    background: rgba(240, 230, 211, .55);
+    border-left: 3px solid #E8622A;
+    border-radius: 0 1rem 1rem 0;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .summary .summary-label {
+    display: block;
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: #E8622A;
+    margin-bottom: .25rem;
+  }
+
+  .summary p {
+    font-size: .95rem;
+    color: #4A2010;
+  }
+
+  .callout {
+    background: #fff;
+    border: 1px solid rgba(232, 98, 42, .35);
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  /* Placeholders for company data — must be replaced before publishing */
+  .ph {
+    background: rgba(244, 147, 61, .2);
+    border-radius: .25rem;
+    padding: 0 .3rem;
+    font-weight: 600;
+    color: #8B4513;
+    white-space: nowrap;
+  }
+
+  .toc a {
+    display: block;
+    padding: .35rem 0 .35rem .9rem;
+    border-left: 2px solid rgba(74, 32, 16, .1);
+    font-size: .85rem;
+    line-height: 1.4;
+    color: rgba(74, 32, 16, .55);
+    transition: color .2s ease, border-color .2s ease;
+  }
+
+  .toc a:hover {
+    color: #E8622A;
+  }
+
+  .toc a.toc-active {
+    color: #E8622A;
+    border-left-color: #E8622A;
+    font-weight: 600;
+  }
+
+  #mobile-toc summary::-webkit-details-marker {
+    display: none;
+  }
+
+  #mobile-toc[open] .toc-chevron {
+    transform: rotate(180deg);
+  }
+
+  @media print {
+
+    #navbar,
+    footer,
+    #cookie-banner,
+    #mobile-toc,
+    aside,
+    .no-print {
+      display: none !important;
+    }
+
+    body {
+      background: #fff;
+    }
+
+    header {
+      padding-top: 0 !important;
+      background: none !important;
+    }
+
+    .legal p,
+    .legal li {
+      font-size: 11pt;
+      color: #000;
+    }
+
+    .legal section {
+      break-inside: avoid-page;
+    }
+
+    .ph {
+      background: none;
+    }
+  }

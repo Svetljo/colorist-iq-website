@@ -1,0 +1,256 @@
+{
+  "htmlLang": "en",
+  "ogLocale": "en_US",
+  "langName": "English",
+  "common": {
+    "skipToContent": "Skip to content",
+    "langSwitcherLabel": "Language",
+    "nav": {
+      "logoAltHome": "ColoristIQ – home",
+      "features": "Features",
+      "about": "About me",
+      "pricing": "Pricing",
+      "faq": "FAQ",
+      "cta": "Notify me at launch",
+      "menu": "Menu"
+    },
+    "footer": {
+      "tagline": "Your digital workspace for hair color. Precise formulas. Client history. All in one place.",
+      "product": "Product",
+      "company": "Company",
+      "features": "Features",
+      "pricing": "Pricing",
+      "faq": "FAQ",
+      "about": "About me",
+      "terms": "Terms of Use",
+      "privacy": "Privacy",
+      "cookieSettings": "Cookie settings",
+      "contacts": "Contact",
+      "copyright": "© 2026 ColoristIQ. All rights reserved.",
+      "madeWith": "Made with love for colorists."
+    },
+    "cookie": {
+      "title": "Privacy and cookies",
+      "text": "We use Google Analytics to understand how visitors use the site and to improve it. Analytics cookies stay off until you give your consent.",
+      "learnMore": "Learn more",
+      "reject": "Reject",
+      "accept": "Accept"
+    }
+  },
+  "privacy": {
+    "title": "Privacy Policy – ColoristIQ",
+    "description": "How ColoristIQ collects, uses and protects personal data."
+  },
+  "terms": {
+    "title": "Terms of Use – ColoristIQ",
+    "description": "Terms of use for the ColoristIQ website and app."
+  },
+  "home": {
+    "title": "ColoristIQ – The smart assistant for hair colorists",
+    "description": "ColoristIQ helps you manage your clients, keep their history and create precise color formulas – no notebooks, scribbled notes or doing the math by hand.",
+    "hero": {
+      "comingSoon": "COMING SOON",
+      "badge": "Next-generation hair color",
+      "title": "No more guesswork in hair color.",
+      "subtitle": "Everything about your clients. Everything about your color work. All in one place.",
+      "text": "ColoristIQ helps you manage your clients, keep their history and create precise color formulas – no notebooks, scribbled notes or doing the math by hand.",
+      "cta": "Explore the features",
+      "imageAlt": "Colorist using ColoristIQ",
+      "statLabel": "Tested on 100 formulas",
+      "statValue": "99.8% accuracy"
+    },
+    "features": {
+      "eyebrow": "Why ColoristIQ?",
+      "titleHtml": "6 reasons why<br>\n<span class=\"grad-text\">professionals choose ColoristIQ</span>",
+      "subtitle": "Fewer notes. Fewer mistakes.",
+      "items": [
+        {
+          "title": "Work smart, not hard.",
+          "text": "ColoristIQ calculates the exact amounts and ratios for every color service for you – accurate to the gram."
+        },
+        {
+          "title": "Keep the client, not just the formula.",
+          "text": "See each client's history, formulas and results in one place."
+        },
+        {
+          "title": "Works with the brands you already use.",
+          "text": "Wella, Schwarzkopf, L'Oréal and many more – all on one platform, no switching. You can even create a formula without choosing a specific brand."
+        },
+        {
+          "title": "Works wherever you do.",
+          "text": "Phone. Tablet. Computer."
+        },
+        {
+          "title": "No risk – try before you pay",
+          "text": "6 clients. 4 formulas. Calendar. Client history. When your clients and formulas grow, switch to the paid plan."
+        },
+        {
+          "title": "Made by a colorist, for colorists.",
+          "text": "ColoristIQ was created by a working colorist with more than 35 years of experience – with local support."
+        }
+      ],
+      "cta": "Useful tips for colorists"
+    },
+    "about": {
+      "eyebrow": "The story behind the product",
+      "titleHtml": "Created by a colorist<br><span class=\"grad-text\">for colorists</span>",
+      "imageAlt": "The founder of ColoristIQ",
+      "statLabel": "Industry experience",
+      "statValue": "35+ years",
+      "statCaption": "of hands-on color work",
+      "quote": "\"Hairdressing isn't just a profession. It's my way of connecting with the world.\"",
+      "paragraphs": [
+        "I'm Lyubomira Kirilova Batalska. My journey in the world of hair began more than two decades ago, when I first walked into my first salon. Since then I've been through countless trainings, hundreds of hours behind the chair and thousands of happy clients' smiles.",
+        "Hair color has always been my passion – that fine line between the science of chemical processes and the art of seeing color. I've trained with some of the biggest names and brands in the world. When you work with an obsession for perfection, the world notices:"
+      ],
+      "awards": [
+        "Gold finalist, Color Zoom Bulgaria (2017 and 2019)",
+        "Finalist, Estel Color Live (2020 and 2021)",
+        "Silver medal, CMC World Championship in Italy (2023)"
+      ],
+      "closingParagraphs": [
+        "Throughout all those years I kept running into the same problem: there was no reliable, modern tool to help me organize my formulas and keep track of my clients' history. Notebooks got lost, pages got torn, and memory… memory sometimes lets you down.",
+        "That's how the idea for Colorist IQ was born. I brought together my 35 years of experience, my understanding of what a working colorist needs and the best technology practices to create the app I always wished I had. Colorist IQ is my way of sharing that experience with you and giving you the freedom to create without limits and without fear of mistakes."
+      ],
+      "gallery": "Client work"
+    },
+    "demo": {
+      "imageAlt": "ColoristIQ tools",
+      "eyebrow": "The secret of successful colorists",
+      "titleHtml": "Work smarter,<br>not harder",
+      "paragraphs": [
+        "In the fast-moving beauty industry, successful colorists don't just follow trends – they work with tools that make them more efficient. According to the Professional Beauty Association, salons that adopt digital tools for managing formulas and clients increase client retention by more than 30%.",
+        "ColoristIQ replaces notebooks, WhatsApp notes and manual calculations with one smart platform designed specifically for colorists.",
+        "When you stop wasting time wondering \"What exactly did I use last time?\", you free up space for real creativity and flawless service. Avoiding \"trial and error\" doesn't just save your clients' hair – it builds the trust that keeps them coming back again and again."
+      ],
+      "stats": [
+        { "value": "2 hrs", "label": "saved every day" },
+        { "value": "99.8%", "label": "accuracy, tested on 100 formulas" }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Simple and transparent",
+      "title": "Pricing plans",
+      "subtitle": "Start with what you need. Upgrade as you grow.",
+      "cta": "Notify me at launch →",
+      "start": {
+        "name": "Start",
+        "price": "€0",
+        "period": "/ forever",
+        "description": "Everything you need to get started with ColoristIQ.",
+        "features": [
+          "Intuitive client dashboard",
+          "Calendar",
+          "Up to 6 client profiles",
+          "Up to 4 generated formulas per month",
+          "Client history",
+          "Access from phone, tablet and computer"
+        ],
+        "noteTitle": "No card. No contract. No risk.",
+        "noteText": "Upgrade to PRO when your clients and formulas grow."
+      },
+      "pro": {
+        "badge": "Most popular",
+        "name": "Pro",
+        "price": "€10",
+        "period": "/ month",
+        "srOldPrice": "instead of €15 per month,",
+        "oldPrice": "€15",
+        "discount": "−33%",
+        "billing": "billed annually",
+        "description": "For colorists who want ColoristIQ to become part of their everyday work.",
+        "features": [
+          "Unlimited client profiles",
+          "Unlimited formulas",
+          "Full client history",
+          "Calendar",
+          "Access from phone, tablet and computer"
+        ],
+        "monthlyLabel": "Monthly plan",
+        "monthlyPrice": "€15 / mo",
+        "yearlyLabel": "Annual plan",
+        "yearlyPrice": "€10 / mo",
+        "yearlyTotal": "€120 paid once for 12 months",
+        "saving": "You save €60 a year."
+      }
+    },
+    "faq": {
+      "eyebrow": "Got questions?",
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "What happens when I reach 6 clients on the Lite plan?",
+          "a": "You can keep using your existing profiles; to add new clients you'll need to switch to Pro."
+        },
+        {
+          "q": "What happens when I reach 4 formulas?",
+          "a": "You can keep using and saving your existing formulas; to generate new ones you'll need to switch to Pro."
+        },
+        {
+          "q": "Can I switch from Lite to Pro at any time?",
+          "a": "Yes. You can upgrade to Pro at any time without interrupting your work (and without losing the client profiles and formulas you've already created)."
+        },
+        {
+          "q": "Will I lose my data if I switch to Pro?",
+          "a": "No. All your clients, history and formulas are kept."
+        },
+        {
+          "q": "Do I have to enter all my clients at once?",
+          "a": "No. You add clients gradually, as you need them."
+        },
+        {
+          "q": "Do I need to be tech-savvy to use ColoristIQ?",
+          "a": "Not at all. The app is designed specifically for colorists with no technical background. If you can use WhatsApp, you can use ColoristIQ."
+        },
+        {
+          "q": "What happens to my data if I change my phone or tablet?",
+          "a": "All your data is stored safely in the cloud. Sign in from any device and everything will be exactly where you left it. Nothing is lost when you switch devices."
+        },
+        {
+          "q": "Can the ColoristIQ app replace my technical knowledge as a hairdresser?",
+          "a": "ColoristIQ is a tool to support you, not to replace you. Your expertise is irreplaceable – the app simply makes <strong>your work easier, faster and more precise.</strong> You make the final creative decisions."
+        }
+      ]
+    },
+    "ctaBanner": {
+      "title": "ColoristIQ is for you if…",
+      "items": [
+        "you work with color every day",
+        "you have regular clients",
+        "you keep notes in a notebook or on your phone",
+        "you often work out formula amounts and ingredients in your head",
+        "you want to see each client's history",
+        "you want to work faster without losing control over the results"
+      ],
+      "textHtml": "Start with what you need.<br>Upgrade as you grow.",
+      "button": "Notify me at launch"
+    },
+    "newsletter": {
+      "eyebrow": "Coming soon",
+      "titleHtml": "Be among the first<br class=\"hidden sm:block\">\nto hear about<br class=\"hidden sm:block\">\nthe launch of <span class=\"grad-text\">ColoristIQ</span>",
+      "text": "Subscribe and you'll get a training video from the creator of Colorist IQ with the right steps to the perfect blonde:",
+      "bullets": [
+        "Why is pre-pigmentation a must?",
+        "One of the most common neutralization mistakes – and how to fix it",
+        "How to do a hair gloss"
+      ],
+      "nameLabel": "Name",
+      "namePlaceholder": "Your name",
+      "nameError": "Please enter your name.",
+      "emailLabel": "Email",
+      "emailError": "Please enter a valid email address.",
+      "segmentLabel": "Which applies to you?",
+      "optional": "(optional)",
+      "segmentPractising": "I'm practicing",
+      "segmentLearning": "I'm in training",
+      "submit": "Subscribe to the newsletter",
+      "submitting": "Sending…",
+      "errorFailed": "Something went wrong while signing you up. Please try again in a moment.",
+      "errorUnconfigured": "The form isn't set up yet. Please try again later.",
+      "consentBefore": "By subscribing, you agree to receive emails from ColoristIQ. You can unsubscribe at any time. See our",
+      "consentLink": "Privacy Policy",
+      "successTitle": "Thank you!",
+      "successText": "You're subscribed. Look out for an email with a link to the training video from the creator of ColoristIQ."
+    }
+  }
+}
